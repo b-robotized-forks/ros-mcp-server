@@ -55,7 +55,7 @@ robotmcp_server/
 ├── main.py                    # FastAPI app entry point
 ├── cli.py                     # CLI daemon management
 ├── config.py                  # Config management (~/.robotmcp-server/)
-├── setup.py                   # Browser-based login flow
+├── login_flow.py              # Browser-based login flow
 ├── submodule_integration.py   # Auto-discover & register submodule tools
 ├── submodule_deps.py          # Auto-install submodule dependencies
 ├── logging_config.py          # Logging with Supabase support

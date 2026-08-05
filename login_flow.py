@@ -1,4 +1,9 @@
-"""Setup flow for robotmcp-server (browser-based login)."""
+"""Browser-based login flow for robotmcp-server.
+
+Runtime module: do not name this ``setup.py`` (or import it as ``setup``) —
+that shadows the packaging entry point and confuses tooling that expects
+``setup.py`` to be a build script.
+"""
 
 import os
 import re

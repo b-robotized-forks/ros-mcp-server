@@ -69,7 +69,22 @@
       "Bash(find:*)",
       "Bash(ruff check:*)",
       "Bash(python3:*)",
-      "Bash(ty check:*)"
+      "Bash(ty check:*)",
+      "mcp__robotmcp__get_nodes",
+      "mcp__robotmcp__ping",
+      "mcp__robotmcp__detect_ros_version",
+      "mcp__robotmcp__connect_to_robot",
+      "Bash(sudo lsof -i :9090)",
+      "Bash(fuser 9090/tcp)",
+      "Bash(ps -p 70091 -o pid,ppid,cmd)",
+      "Bash(kill 70091)",
+      "Bash(ps -p 70091 -o pid,stat,cmd)",
+      "Bash(ps -p 70082 -o pid,stat,cmd)",
+      "Bash(timeout 5 ros2 node list)",
+      "Read(//opt/ros/jazzy/lib/python3.12/site-packages/rosapi/**)",
+      "Read(//opt/ros/jazzy/**)",
+      "Bash(timeout 3 bash -c \"echo > /dev/tcp/127.0.0.1/9090\")",
+      "Bash(ps *)"
     ]
   }
 }

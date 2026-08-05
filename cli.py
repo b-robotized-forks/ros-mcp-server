@@ -22,6 +22,7 @@ from dotenv import load_dotenv
 from supabase import create_client
 
 from config import load_config, clear_config, CONFIG_FILE
+from login_flow import run_login_flow
 from submodule_deps import (
     ensure_submodule_deps,
     parse_gitmodules,
@@ -472,8 +473,6 @@ def daemonize():
 
 def cmd_start():
     """Start the MCP server in background."""
-    from setup import run_login_flow
-
     # Check if already running
     running, pid = is_daemon_running()
     if running:
@@ -683,8 +682,6 @@ def cmd_restart():
 
 def cmd_login():
     """Login to RobotMCP (browser-based OAuth)."""
-    from setup import run_login_flow
-
     config = load_config()
 
     # Check if already logged in
@@ -1573,7 +1570,7 @@ def cmd_list_tools():
 
     try:
         # Import here to avoid loading FastMCP for other commands
-        from fastmcp import FastMCP
+        from fastmcp import Client, FastMCP
         from submodule_integration import register_all_submodules
 
         # Create temporary MCP instance
@@ -1596,9 +1593,10 @@ def cmd_list_tools():
                 print(f"  {module_name}: not compatible (no integration module)")
         print()
 
-        # Get tools async
+        # Get tools async (connect an in-memory client to the FastMCP instance)
         async def get_all_tools():
-            return await mcp.get_tools()
+            async with Client(mcp) as client:
+                return await client.list_tools()
 
         tools = asyncio.run(get_all_tools())
 
@@ -1621,17 +1619,17 @@ def cmd_list_tools():
 
         # Group by prefix (e.g., ros_*, file_*, etc.)
         grouped = {}
-        for name, tool in sorted(tools.items()):
-            prefix = name.split("_")[0] if "_" in name else "other"
+        for tool in sorted(tools, key=lambda t: t.name):
+            prefix = tool.name.split("_")[0] if "_" in tool.name else "other"
             if prefix not in grouped:
                 grouped[prefix] = []
-            grouped[prefix].append((name, tool))
+            grouped[prefix].append(tool)
 
         for prefix, tool_list in sorted(grouped.items()):
             print()
             print(f"  [{prefix}] ({len(tool_list)} tools)")
-            for name, tool in tool_list:
-                print(f"    {name}")
+            for tool in tool_list:
+                print(f"    {tool.name}")
 
         print()
         print("=" * 70)
